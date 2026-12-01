@@ -14,11 +14,15 @@ export function applyEffectiveBomVersion(payload, productCode, selectedRevision)
     const code = change.type === 'replace' ? change.row?.mat_code : change.code;
     const row = product.color_info?.[change.color]?.materials
       ?.find((item) => item.mat_code === code);
-    const entry = change.entry
-      ? payload.materialDb?.bomEntries?.find((item) => item.id === change.entry?.id)
+    const entryId = change.entryId ?? change.entry?.id;
+    const entry = entryId
+      ? payload.materialDb?.bomEntries?.find((item) => item.id === entryId)
       : payload.materialDb?.bomEntries?.find((item) => item.parentType === 'product'
         && item.productCode === productCode && item.color === change.color
         && payload.materialDb.materials[item.materialId]?.code === change.code);
+    if (change.type === 'remove') {
+      return Boolean(change.entryId && product.color_info?.[change.color] && !row && !entry);
+    }
     const quantity = String(change.qty || change.row?.qty || '');
     return row && entry && String(row.qty) === quantity && String(entry.qty) === quantity
       && (change.type !== 'replace' || (entry.materialId === change.entry?.materialId
@@ -54,6 +58,16 @@ export function applyEffectiveBomVersion(payload, productCode, selectedRevision)
       }
       rows[index] = clone(change.row);
       nextMaterialDb.bomEntries[entryIndex] = { ...entry, materialId: replacement.id, remark: change.row.remark };
+    } else if (change.type === 'remove') {
+      const entryIndex = nextMaterialDb.bomEntries.findIndex((entry) => entry.id === change.entryId);
+      const entry = nextMaterialDb.bomEntries[entryIndex];
+      if (change.entryId && index < 0 && !entry) continue;
+      if (!entry || index < 0 || entry.parentType !== 'product' || entry.productCode !== productCode
+        || entry.color !== change.color || nextMaterialDb.materials[entry.materialId]?.code !== change.code) {
+        throw new Error('BOM_VERSION_REMOVAL_MISMATCH');
+      }
+      rows.splice(index, 1);
+      nextMaterialDb.bomEntries.splice(entryIndex, 1);
     } else if (change.type === 'quantity') {
       if (index < 0 || !change.qty) throw new Error('BOM_VERSION_ITEM_NOT_FOUND');
       rows[index].qty = String(change.qty);

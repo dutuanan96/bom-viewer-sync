@@ -216,3 +216,31 @@ test('shelf code corrections keep the current LGS433 and LGS434 design revisions
   }
   assert.equal(newCodes.size, 5);
 });
+
+test('5106 effective V1 excludes only the specified EPS foam without rewriting the release', () => {
+  const code = '5106';
+  const color = products[code].colors[0];
+  const foamCode = 'PM5905015';
+  const revision = manifest.productRevisions[code];
+  const baseline = structuredClone(revision);
+  const baseRows = products[code].color_info[color].materials;
+  assert.equal(baseRows.find((row) => row.mat_code === foamCode)?.spec, '16g,590x50x15mm');
+  assert.equal(revision.currentRevision, 'V1');
+  assert.equal(revision.effectiveRevision, 'V1');
+
+  const active = payloadForProductRevision(payload, code, 'V1');
+  assert.equal(payloadForProductRevision(active, code, 'V1'), active);
+  assert.deepEqual(active.bom[code].color_info[color].materials,
+    baseRows.filter((row) => row.mat_code !== foamCode));
+  assert.deepEqual(active.materialDb.bomEntries,
+    materials.materialDb.bomEntries.filter((entry) => entry.id !== 'bom_5106_kd_024'));
+  assert.ok(active.materialDb.materials.mat_pm5905015);
+
+  assert.ok(resolveBomRows(payload, code, color).every((row) => row.mat_code !== foamCode));
+  assert.ok(buildBomTreeRows(payload, code, color).every((row) => row.mat_code !== foamCode));
+  assert.ok(new PdmKnowledge({ payload }).getBom({ productId: code, color })
+    .rows.every((row) => row.matCode !== foamCode));
+  assert.ok(materialWhereUsed(payload, 'mat_pm5905015').usageEntries
+    .every((usage) => usage.productCode !== code || usage.status !== 'effective'));
+  assert.deepEqual(revision, baseline);
+});

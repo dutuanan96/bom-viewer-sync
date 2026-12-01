@@ -602807,6 +602807,20 @@
     ]
   },
   "bomVersions": {
+    "5106": {
+      "kind": "engineering-correction",
+      "effectiveVersion": "PM5905015",
+      "designRevision": "V1",
+      "reason": "移除5106KD包装清单中的EPS泡沫PM5905015（16g,590x50x15mm）。",
+      "changes": [
+        {
+          "type": "remove",
+          "color": "复古色",
+          "code": "PM5905015",
+          "entryId": "bom_5106_kd_024"
+        }
+      ]
+    },
     "LGS033": {
       "effectiveVersion": "B1",
       "designRevision": "V4.2",
