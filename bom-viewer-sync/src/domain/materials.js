@@ -483,22 +483,27 @@ function materialWhereUsed(payload, materialId) {
   const entries = (payload?.materialDb?.bomEntries || []);
   const effectiveEntries = (payload?.materialDb?.effectiveEntries || []);
   const packagingEntries = [];
-  const replaced = new Set();
+  const superseded = new Set();
   const keyForEntry = (entry, revision) =>
     `${entry.productCode}|${entry.color}|${revision}|${entry.id}`;
-  for (const [productCode, version] of Object.entries(payload?.bomVersions || {})) {
+  for (const [productCode, versionRecord] of Object.entries(payload?.bomVersions || {})) {
+    const version = versionRecord?.engineeringCorrection ?? versionRecord;
     if (version.designRevision !== payload?.productRevisions?.[productCode]?.effectiveRevision) continue;
     for (const change of version.changes || []) {
+      if (change.type === 'remove') {
+        superseded.add(keyForEntry({ productCode, color: change.color, id: change.entryId }, version.designRevision));
+        continue;
+      }
       if (!change.entry || !['add', 'replace'].includes(change.type)) continue;
       packagingEntries.push({ ...change.entry, revision: version.designRevision });
-      if (change.type === 'replace') replaced.add(keyForEntry(change.entry, version.designRevision));
+      if (change.type === 'replace') superseded.add(keyForEntry(change.entry, version.designRevision));
     }
   }
   const currentMaterial = payload?.materialDb?.materials?.[materialId];
   const currentDb = {
     materials: payload?.materialDb?.materials || {},
     bomEntries: [
-      ...[...entries, ...effectiveEntries].filter((entry) => !replaced.has(
+      ...[...entries, ...effectiveEntries].filter((entry) => !superseded.has(
         keyForEntry(entry, entry.revision || payload?.productRevisions?.[entry.productCode]?.currentRevision),
       )),
       ...packagingEntries,
@@ -532,7 +537,7 @@ function materialWhereUsed(payload, materialId) {
       if (!snapshotMaterialIds.length) return;
       const revisionCode = String(revision?.revision || '');
       const snapshotUsage = productUsageEntries(snapshotDb, new Set(snapshotMaterialIds), productCode)
-        .filter((entry) => !replaced.has(keyForEntry(entry, revisionCode)));
+        .filter((entry) => !superseded.has(keyForEntry(entry, revisionCode)));
       if (!snapshotUsage.length) return;
       revisionEntryMap.set(`${productCode}|${revisionCode}`, { productCode, revision: revisionCode });
       snapshotUsage.forEach((entry) => {
