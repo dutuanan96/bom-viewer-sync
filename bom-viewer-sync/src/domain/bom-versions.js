@@ -1,7 +1,8 @@
 import { clone } from './materials.js';
 
 export function applyEffectiveBomVersion(payload, productCode, selectedRevision) {
-  const version = payload?.bomVersions?.[productCode];
+  const versionRecord = payload?.bomVersions?.[productCode];
+  const version = versionRecord?.engineeringCorrection ?? versionRecord;
   const effectiveRevision = payload?.productRevisions?.[productCode]?.effectiveRevision;
   if (!version || selectedRevision !== effectiveRevision || version.designRevision !== effectiveRevision) {
     return payload;

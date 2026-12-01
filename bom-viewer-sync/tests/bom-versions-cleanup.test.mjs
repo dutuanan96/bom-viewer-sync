@@ -221,6 +221,9 @@ test('5106 effective V1 excludes only the specified EPS foam without rewriting t
   const code = '5106';
   const color = products[code].colors[0];
   const foamCode = 'PM5905015';
+  // Older viewers only apply an overlay with a top-level design revision.
+  assert.equal(manifest.bomVersions[code].designRevision, undefined);
+  assert.equal(manifest.bomVersions[code].engineeringCorrection.designRevision, 'V1');
   const revision = manifest.productRevisions[code];
   const baseline = structuredClone(revision);
   const baseRows = products[code].color_info[color].materials;

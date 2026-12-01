@@ -229,7 +229,8 @@ function colorDotClass(label) {
 function contentHeaderHtml(product, colorData) {
   const name = this.localizedProductName(colorData);
   const revisionInfo = this.selectedProductRevisionInfo();
-  const bomVersion = this.state.payload.bomVersions?.[this.state.currentSku];
+  const bomVersionRecord = this.state.payload.bomVersions?.[this.state.currentSku];
+  const bomVersion = bomVersionRecord?.engineeringCorrection ?? bomVersionRecord;
   const versionLabel = bomVersion?.kind === 'engineering-correction' ? 'bomCorrectionLabel' : 'packagingBomVersion';
   const title = this.canEditProductRevision() && this.state.editMode
     ? this.productInput(name, 'name', 'edit-title')

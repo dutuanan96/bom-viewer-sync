@@ -486,7 +486,8 @@ function materialWhereUsed(payload, materialId) {
   const superseded = new Set();
   const keyForEntry = (entry, revision) =>
     `${entry.productCode}|${entry.color}|${revision}|${entry.id}`;
-  for (const [productCode, version] of Object.entries(payload?.bomVersions || {})) {
+  for (const [productCode, versionRecord] of Object.entries(payload?.bomVersions || {})) {
+    const version = versionRecord?.engineeringCorrection ?? versionRecord;
     if (version.designRevision !== payload?.productRevisions?.[productCode]?.effectiveRevision) continue;
     for (const change of version.changes || []) {
       if (change.type === 'remove') {
