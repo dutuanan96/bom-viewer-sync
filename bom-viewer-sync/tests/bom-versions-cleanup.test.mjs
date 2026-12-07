@@ -247,3 +247,41 @@ test('5106 effective V1 excludes only the specified EPS foam without rewriting t
     .every((usage) => usage.productCode !== code || usage.status !== 'effective'));
   assert.deepEqual(revision, baseline);
 });
+
+
+test('LGS723 and LGS733 effective frame BOM matches the 290 mm drawings', () => {
+  const isFrame = (row) => /^LGS723[ZY]K(?:BH|WH)647$/.test(row.mat_code);
+  for (const code of ['LGS723', 'LGS733']) {
+    assert.equal(manifest.productRevisions[code].currentRevision, 'V4.2');
+    assert.equal(manifest.productRevisions[code].effectiveRevision, 'V4.2');
+    assert.equal(manifest.bomVersions[code].effectiveVersion, 'B1');
+    const active = payloadForProductRevision(payload, code, 'V4.2');
+    const historical = payloadForProductRevision(payload, code, 'V4.1');
+    const activeTubes = [['FG1515064804', '0.333333'], ['FG1515065814', '0.045455']];
+    const historicalTubes = [['FG1515064930', '0.333333'], ['FG1515066182', '0.05']];
+    for (const color of products[code].colors) {
+      for (const [source, spec, tubes] of [
+        [active, '647x290x15mm', activeTubes],
+        [historical, '647x335x15mm', historicalTubes],
+      ]) {
+        if (source === historical && !historical.bom[code].color_info[color]) continue;
+        const rows = buildBomTreeRows(source, code, color);
+        const frames = rows.filter(isFrame);
+        assert.equal(frames.length, 2);
+        for (const frame of frames) {
+          assert.equal(frame.spec, spec);
+          assert.deepEqual(rows.filter((row) => row._parentEntryId === frame._entryId && row.mat_code.startsWith('FG'))
+            .map((row) => [row.mat_code, row.qty]), tubes);
+        }
+      }
+      const storedFrames = products[code].color_info[color].materials.filter(isFrame);
+      assert.equal(storedFrames.length, 2);
+      for (const frame of storedFrames) {
+        assert.equal(frame.spec, '647x290x15mm');
+        assert.equal(frame.spec_vi, '647x290x15mm');
+        assert.deepEqual(frame.materials.filter((row) => row.mat_code.startsWith('FG'))
+          .map((row) => [row.mat_code, row.qty]), activeTubes);
+      }
+    }
+  }
+});
