@@ -424,10 +424,19 @@ function payloadForProductRevision(payload, productCode, selectedRevision) {
   const snapshot = normalizeRevisionSnapshot(historical.snapshot);
   
   if (payload.materialDb && Array.isArray(payload.materialDb.bomEntries)) {
-    const globalMaterialEntries = payload.materialDb.bomEntries.filter((e) => e.parentType === 'material');
-    const snapshotProductEntries = (snapshot.materialDb.bomEntries || []).filter((e) => e.parentType === 'product');
-    
-    snapshot.materialDb.bomEntries = [...snapshotProductEntries, ...globalMaterialEntries];
+    const snapshotEntries = snapshot.materialDb.bomEntries || [];
+    const historicalStructures = snapshotEntries.filter((entry) => {
+      if (entry.parentType !== 'material') return false;
+      const historicalSpec = snapshot.materialDb.materials[entry.parentId]?.spec?.zh;
+      const currentSpec = payload.materialDb.materials?.[entry.parentId]?.spec?.zh;
+      return historicalSpec && currentSpec && historicalSpec !== currentSpec;
+    });
+    const historicalParentIds = new Set(historicalStructures.map((entry) => entry.parentId));
+    const globalMaterialEntries = payload.materialDb.bomEntries
+      .filter((entry) => entry.parentType === 'material' && !historicalParentIds.has(entry.parentId));
+    const snapshotProductEntries = snapshotEntries.filter((entry) => entry.parentType === 'product');
+
+    snapshot.materialDb.bomEntries = [...snapshotProductEntries, ...historicalStructures, ...globalMaterialEntries];
     const mergedMaterials = {
       ...payload.materialDb.materials,
       ...(snapshot.materialDb.materials || {})

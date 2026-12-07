@@ -42869,8 +42869,8 @@
           "vi": "LGS723_733 khung bên trái"
         },
         "spec": {
-          "zh": "647x335x15mm",
-          "vi": "647x335x15mm"
+          "zh": "647x290x15mm",
+          "vi": "647x290x15mm"
         },
         "material": {
           "zh": "Q195",
@@ -42913,8 +42913,8 @@
           "vi": "LGS723_733 khung bên phải"
         },
         "spec": {
-          "zh": "647x335x15mm",
-          "vi": "647x335x15mm"
+          "zh": "647x290x15mm",
+          "vi": "647x290x15mm"
         },
         "material": {
           "zh": "Q195",
@@ -42957,8 +42957,8 @@
           "vi": "LGS723_733 khung bên trái"
         },
         "spec": {
-          "zh": "647x335x15mm",
-          "vi": "647x335x15mm"
+          "zh": "647x290x15mm",
+          "vi": "647x290x15mm"
         },
         "material": {
           "zh": "Q195",
@@ -43001,8 +43001,8 @@
           "vi": "LGS723_733 khung bên phải"
         },
         "spec": {
-          "zh": "647x335x15mm",
-          "vi": "647x335x15mm"
+          "zh": "647x290x15mm",
+          "vi": "647x290x15mm"
         },
         "material": {
           "zh": "Q195",
@@ -92639,8 +92639,8 @@
         "parentId": "mat_lgs723zkbh647",
         "productCode": "",
         "color": "",
-        "materialId": "mat_fg1515064930",
-        "childMaterialId": "mat_fg1515064930",
+        "materialId": "mat_fg1515064804647",
+        "childMaterialId": "mat_fg1515064804647",
         "stt": "",
         "comp_code": "",
         "qty": "0.333333",
@@ -92654,11 +92654,11 @@
         "parentId": "mat_lgs723zkbh647",
         "productCode": "",
         "color": "",
-        "materialId": "mat_fg1515066182",
-        "childMaterialId": "mat_fg1515066182",
+        "materialId": "mat_fg1515065814",
+        "childMaterialId": "mat_fg1515065814",
         "stt": "",
         "comp_code": "",
-        "qty": "0.05",
+        "qty": "0.045455",
         "color_ver": "",
         "color_ver_vi": "",
         "order": 1
@@ -92699,8 +92699,8 @@
         "parentId": "mat_lgs723ykbh647",
         "productCode": "",
         "color": "",
-        "materialId": "mat_fg1515064930",
-        "childMaterialId": "mat_fg1515064930",
+        "materialId": "mat_fg1515064804647",
+        "childMaterialId": "mat_fg1515064804647",
         "stt": "",
         "comp_code": "",
         "qty": "0.333333",
@@ -92714,11 +92714,11 @@
         "parentId": "mat_lgs723ykbh647",
         "productCode": "",
         "color": "",
-        "materialId": "mat_fg1515066182",
-        "childMaterialId": "mat_fg1515066182",
+        "materialId": "mat_fg1515065814",
+        "childMaterialId": "mat_fg1515065814",
         "stt": "",
         "comp_code": "",
-        "qty": "0.05",
+        "qty": "0.045455",
         "color_ver": "",
         "color_ver_vi": "",
         "order": 1
@@ -92759,8 +92759,8 @@
         "parentId": "mat_lgs723zkwh647",
         "productCode": "",
         "color": "",
-        "materialId": "mat_fg1515064930",
-        "childMaterialId": "mat_fg1515064930",
+        "materialId": "mat_fg1515064804647",
+        "childMaterialId": "mat_fg1515064804647",
         "stt": "",
         "comp_code": "",
         "qty": "0.333333",
@@ -92774,11 +92774,11 @@
         "parentId": "mat_lgs723zkwh647",
         "productCode": "",
         "color": "",
-        "materialId": "mat_fg1515066182",
-        "childMaterialId": "mat_fg1515066182",
+        "materialId": "mat_fg1515065814",
+        "childMaterialId": "mat_fg1515065814",
         "stt": "",
         "comp_code": "",
-        "qty": "0.05",
+        "qty": "0.045455",
         "color_ver": "",
         "color_ver_vi": "",
         "order": 1
@@ -92819,8 +92819,8 @@
         "parentId": "mat_lgs723ykwh647",
         "productCode": "",
         "color": "",
-        "materialId": "mat_fg1515064930",
-        "childMaterialId": "mat_fg1515064930",
+        "materialId": "mat_fg1515064804647",
+        "childMaterialId": "mat_fg1515064804647",
         "stt": "",
         "comp_code": "",
         "qty": "0.333333",
@@ -92834,11 +92834,11 @@
         "parentId": "mat_lgs723ykwh647",
         "productCode": "",
         "color": "",
-        "materialId": "mat_fg1515066182",
-        "childMaterialId": "mat_fg1515066182",
+        "materialId": "mat_fg1515065814",
+        "childMaterialId": "mat_fg1515065814",
         "stt": "",
         "comp_code": "",
-        "qty": "0.05",
+        "qty": "0.045455",
         "color_ver": "",
         "color_ver_vi": "",
         "order": 1
