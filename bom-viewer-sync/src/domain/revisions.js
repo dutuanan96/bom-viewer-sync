@@ -428,8 +428,10 @@ function payloadForProductRevision(payload, productCode, selectedRevision) {
     const historicalStructures = snapshotEntries.filter((entry) => {
       if (entry.parentType !== 'material') return false;
       const historicalSpec = snapshot.materialDb.materials[entry.parentId]?.spec?.zh;
-      const currentSpec = payload.materialDb.materials?.[entry.parentId]?.spec?.zh;
-      return historicalSpec && currentSpec && historicalSpec !== currentSpec;
+      const currentMaterial = payload.materialDb.materials?.[entry.parentId];
+      const currentSpec = currentMaterial?.spec?.zh;
+      return currentMaterial?.preserveHistoricalChildren === true
+        || (historicalSpec && currentSpec && historicalSpec !== currentSpec);
     });
     const historicalParentIds = new Set(historicalStructures.map((entry) => entry.parentId));
     const globalMaterialEntries = payload.materialDb.bomEntries
