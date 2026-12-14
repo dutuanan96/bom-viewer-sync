@@ -602807,6 +602807,30 @@
     ]
   },
   "bomVersions": {
+    "LGS232": {
+      "engineeringCorrection": {
+        "kind": "engineering-correction",
+        "effectiveVersion": "PM3508535",
+        "designRevision": "V3.1",
+        "reason": "按确认的包装工序，LGS232每箱两端各放1块PM3508535泡沫，共2块。",
+        "changes": [
+          {
+            "type": "quantity",
+            "color": "黑色",
+            "code": "PM3508535",
+            "entryId": "mat_47d4c462",
+            "qty": "2"
+          },
+          {
+            "type": "quantity",
+            "color": "复古色",
+            "code": "PM3508535",
+            "entryId": "mat_ceccb728",
+            "qty": "2"
+          }
+        ]
+      }
+    },
     "5106": {
       "engineeringCorrection": {
         "kind": "engineering-correction",
