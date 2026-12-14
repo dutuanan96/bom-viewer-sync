@@ -257,7 +257,7 @@ test('LGS723 and LGS733 effective frame BOM matches the 290 mm drawings', () => 
     assert.equal(manifest.bomVersions[code].effectiveVersion, 'B1');
     const active = payloadForProductRevision(payload, code, 'V4.2');
     const historical = payloadForProductRevision(payload, code, 'V4.1');
-    const activeTubes = [['FG1515064804', '0.333333'], ['FG1515065814', '0.045455']];
+    const activeTubes = [['FG1515064804', '0.333333'], ['FG1515065011', '0.052632']];
     const historicalTubes = [['FG1515064930', '0.333333'], ['FG1515066182', '0.05']];
     for (const color of products[code].colors) {
       for (const [source, spec, tubes] of [
@@ -284,4 +284,38 @@ test('LGS723 and LGS733 effective frame BOM matches the 290 mm drawings', () => 
       }
     }
   }
+});
+
+
+test('replacement tube uses the approved yield on each BOM relationship', () => {
+  const partTubes = (spu, symbol, revision = manifest.productRevisions[spu].effectiveRevision) => {
+    const current = payloadForProductRevision(payload, spu, revision);
+    const color = current.bom[spu].colors[0];
+    const rows = buildBomTreeRows(current, spu, color);
+    const root = rows.find((row) => row._level === 1 && row.comp_code === symbol);
+    assert.ok(root);
+    return rows.filter((row) => row._parentEntryId === root._entryId && row.mat_code.startsWith('FG'))
+      .map((row) => [row.mat_code, row.qty, row.remark || '']);
+  };
+
+  for (const symbol of ['A', 'B']) {
+    const tubes = partTubes('5106', symbol);
+    assert.ok(tubes.some(([code, qty, remark]) => code === 'FG1515065464'
+      && qty === '0.133333' && remark.includes('2/15')));
+    assert.ok(tubes.some(([code, qty]) => code === 'FG1515065510' && Number(qty) === 0.25));
+  }
+  for (const symbol of ['C1', 'C2']) {
+    assert.deepEqual(partTubes('LGS031', symbol).map(([code, qty]) => [code, qty]), [
+      ['FG1515065814', '0.2'],
+      ['FG1515065011', '0.052632'],
+    ]);
+  }
+  for (const [spu, symbol] of [['LGS043', 'J'], ['LGS421', 'F1'], ['LGS723', 'K']]) {
+    assert.deepEqual(partTubes(spu, symbol).map(([code, qty]) => [code, qty]), [
+      ['FG1515064804', '0.2'],
+    ]);
+  }
+  assert.deepEqual(partTubes('LGS723', 'K', 'V4.1').map(([code, qty]) => [code, qty]), [
+    ['FG1515065766', '0.166667'],
+  ]);
 });

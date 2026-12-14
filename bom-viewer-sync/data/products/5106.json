@@ -339,12 +339,12 @@
             },
             {
               "stt": "",
-              "mat_code": "FG1515065846",
+              "mat_code": "FG1515065464",
               "comp_code": "",
               "name_zh": "方管",
               "name_vi": "Sắt hộp",
-              "spec": "15×15×0.6Tmm，长度 5846mm",
-              "spec_vi": "15×15×0.6Tmm, dài 5846mm",
+              "spec": "15×15×0.6Tmm，长度 5464mm",
+              "spec_vi": "15×15×0.6Tmm, dài 5464mm",
               "material_zh": "Q195",
               "material_vi": "Q195",
               "color_zh": "光亮",
@@ -357,8 +357,8 @@
                 "zh": "根",
                 "vi": "thanh"
               },
-              "qty": "0.125000",
-              "remark": "切 2 根 360mm 侧框横梁 (2/16 根)"
+              "qty": "0.133333",
+              "remark": "切 2 根 360mm 侧框横梁 (2/15 根)"
             },
             {
               "stt": "",
@@ -479,12 +479,12 @@
             },
             {
               "stt": "",
-              "mat_code": "FG1515065846",
+              "mat_code": "FG1515065464",
               "comp_code": "",
               "name_zh": "方管",
               "name_vi": "Sắt hộp",
-              "spec": "15×15×0.6Tmm，长度 5846mm",
-              "spec_vi": "15×15×0.6Tmm, dài 5846mm",
+              "spec": "15×15×0.6Tmm，长度 5464mm",
+              "spec_vi": "15×15×0.6Tmm, dài 5464mm",
               "material_zh": "Q195",
               "material_vi": "Q195",
               "color_zh": "光亮",
@@ -497,8 +497,8 @@
                 "zh": "根",
                 "vi": "thanh"
               },
-              "qty": "0.125000",
-              "remark": "切 2 根 360mm 侧框横梁 (2/16 根)"
+              "qty": "0.133333",
+              "remark": "切 2 根 360mm 侧框横梁 (2/15 根)"
             },
             {
               "stt": "",
