@@ -83,7 +83,7 @@ test('both variants contain the revised welded structures and one grouped raw-pi
       assert.equal(rows.some(row => row.comp_code === symbol), false);
     }
     const connector = component(rows, '6');
-    assert.equal(connector.mat_code, 'LGS133TOPCONNECTORV5');
+    assert.equal(connector.mat_code, 'LJP200245BH');
     assert.equal(connector.qty, '2');
     for (const symbol of ['J', 'K']) {
       const row = component(rows, symbol);
