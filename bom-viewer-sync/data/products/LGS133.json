@@ -438,8 +438,8 @@
           "comp_code": "F",
           "name_zh": "LGS133-底部横杆右-后",
           "name_vi": "LGS133-Thanh dưới phải-sau",
-          "spec": "709x15x15mm",
-          "spec_vi": "709x15x15mm",
+          "spec": "708x15x15mm",
+          "spec_vi": "708x15x15mm",
           "material_zh": "Q195",
           "material_vi": "Q195",
           "color_zh": "黑砂纹",
@@ -804,7 +804,7 @@
             "vi": "cái"
           },
           "qty": "2",
-          "remark": "取消用于连接S横杆的2个孔。",
+          "remark": "取消S横杆。中框顶部2个Ø7.5通孔用于固定顶板，保留。",
           "materials": [
             {
               "stt": "",
@@ -2029,8 +2029,8 @@
           "comp_code": "F",
           "name_zh": "LGS133-底部横杆右-后",
           "name_vi": "LGS133-Thanh dưới phải-sau",
-          "spec": "709x15x15mm",
-          "spec_vi": "709x15x15mm",
+          "spec": "708x15x15mm",
+          "spec_vi": "708x15x15mm",
           "material_zh": "Q195",
           "material_vi": "Q195",
           "color_zh": "黑砂纹",
@@ -2395,7 +2395,7 @@
             "vi": "cái"
           },
           "qty": "2",
-          "remark": "取消用于连接S横杆的2个孔。",
+          "remark": "取消S横杆。中框顶部2个Ø7.5通孔用于固定顶板，保留。",
           "materials": [
             {
               "stt": "",
