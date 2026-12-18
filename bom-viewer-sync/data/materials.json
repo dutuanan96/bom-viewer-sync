@@ -112022,7 +112022,7 @@
         "order": 2,
         "color_ver": "复古色",
         "color_ver_vi": "màu gỗ cổ",
-        "remark": ""
+        "remark": "塑料抽条在厂内用收缩膜缠包。"
       },
       {
         "id": "bom_lgs133v5_0_3",
@@ -112037,7 +112037,7 @@
         "order": 3,
         "color_ver": "复古色",
         "color_ver_vi": "màu gỗ cổ",
-        "remark": ""
+        "remark": "塑料抽条在厂内用收缩膜缠包。"
       },
       {
         "id": "bom_lgs133v5_0_4",
@@ -112295,7 +112295,7 @@
         "order": 9,
         "color_ver": "复古色",
         "color_ver_vi": "màu gỗ cổ",
-        "remark": "按V5图纸加工孔位。"
+        "remark": "按V5图纸加工孔位。顶面板不套袋。"
       },
       {
         "id": "bomc_lgs133v5_mat_lgs133zykbhv5_0",
@@ -112463,7 +112463,7 @@
         "order": 13,
         "color_ver": "复古色",
         "color_ver_vi": "màu gỗ cổ",
-        "remark": "每袋3个，共3袋。"
+        "remark": "供应商已套袋，每袋3个，共3袋。"
       },
       {
         "id": "bom_lgs133v5_0_14",
@@ -112478,7 +112478,7 @@
         "order": 14,
         "color_ver": "复古色",
         "color_ver_vi": "màu gỗ cổ",
-        "remark": "每袋9块，共1袋。"
+        "remark": "供应商已套袋，每袋9块，共1袋。"
       },
       {
         "id": "bom_lgs133v5_0_15",
@@ -112838,7 +112838,7 @@
         "order": 2,
         "color_ver": "黑色",
         "color_ver_vi": "màu đen",
-        "remark": ""
+        "remark": "塑料抽条在厂内用收缩膜缠包。"
       },
       {
         "id": "bom_lgs133v5_1_3",
@@ -112853,7 +112853,7 @@
         "order": 3,
         "color_ver": "黑色",
         "color_ver_vi": "màu đen",
-        "remark": ""
+        "remark": "塑料抽条在厂内用收缩膜缠包。"
       },
       {
         "id": "bom_lgs133v5_1_4",
@@ -112943,7 +112943,7 @@
         "order": 9,
         "color_ver": "黑色",
         "color_ver_vi": "màu đen",
-        "remark": "按V5图纸加工孔位。"
+        "remark": "按V5图纸加工孔位。顶面板不套袋。"
       },
       {
         "id": "bom_lgs133v5_1_10",
@@ -113003,7 +113003,7 @@
         "order": 13,
         "color_ver": "黑色",
         "color_ver_vi": "màu đen",
-        "remark": "每袋3个，共3袋。"
+        "remark": "供应商已套袋，每袋3个，共3袋。"
       },
       {
         "id": "bom_lgs133v5_1_14",
@@ -113018,7 +113018,7 @@
         "order": 14,
         "color_ver": "黑色",
         "color_ver_vi": "màu đen",
-        "remark": "每袋9块，共1袋。"
+        "remark": "供应商已套袋，每袋9块，共1袋。"
       },
       {
         "id": "bom_lgs133v5_1_15",
