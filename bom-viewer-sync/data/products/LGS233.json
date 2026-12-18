@@ -830,6 +830,29 @@
               },
               "qty": "1",
               "remark": ""
+            },
+            {
+              "stt": "4",
+              "mat_code": "M6LMLM",
+              "comp_code": "",
+              "name_zh": "M6拉铆螺母",
+              "name_vi": "Đai ốc rút M6",
+              "spec": "M6六角形拉铆螺母",
+              "spec_vi": "Đai ốc rút lục giác M6",
+              "material_zh": "Q195",
+              "material_vi": "Q195",
+              "color_zh": "光亮",
+              "color_vi": "sáng bóng",
+              "attr_zh": "原材料",
+              "attr_vi": "Nguyên vật liệu",
+              "color_ver": "",
+              "color_ver_vi": "",
+              "unit": {
+                "zh": "颗",
+                "vi": "viên"
+              },
+              "qty": "1",
+              "remark": ""
             }
           ]
         },
@@ -2467,6 +2490,29 @@
               },
               "qty": "1",
               "remark": ""
+            },
+            {
+              "stt": "4",
+              "mat_code": "M6LMLM",
+              "comp_code": "",
+              "name_zh": "M6拉铆螺母",
+              "name_vi": "Đai ốc rút M6",
+              "spec": "M6六角形拉铆螺母",
+              "spec_vi": "Đai ốc rút lục giác M6",
+              "material_zh": "Q195",
+              "material_vi": "Q195",
+              "color_zh": "光亮",
+              "color_vi": "sáng bóng",
+              "attr_zh": "原材料",
+              "attr_vi": "Nguyên vật liệu",
+              "color_ver": "",
+              "color_ver_vi": "",
+              "unit": {
+                "zh": "颗",
+                "vi": "viên"
+              },
+              "qty": "1",
+              "remark": ""
             }
           ]
         },
@@ -2564,7 +2610,7 @@
             },
             {
               "stt": "",
-              "mat_code": "M6GS1515BH",
+              "mat_code": "M6GS1515WH",
               "comp_code": "",
               "name_zh": "M6管塞",
               "name_vi": "Nút ống M6",
@@ -2572,8 +2618,8 @@
               "spec_vi": "15x15mm, M6",
               "material_zh": "PP&GF40",
               "material_vi": "PP&GF40",
-              "color_zh": "黑色",
-              "color_vi": "màu đen",
+              "color_zh": "白色",
+              "color_vi": "màu trắng",
               "attr_zh": "原材料",
               "attr_vi": "Nguyên vật liệu",
               "color_ver": "",
@@ -2658,7 +2704,7 @@
             },
             {
               "stt": "",
-              "mat_code": "M6GS1515BH",
+              "mat_code": "M6GS1515WH",
               "comp_code": "",
               "name_zh": "M6管塞",
               "name_vi": "Nút ống M6",
@@ -2666,8 +2712,8 @@
               "spec_vi": "15x15mm, M6",
               "material_zh": "PP&GF40",
               "material_vi": "PP&GF40",
-              "color_zh": "黑色",
-              "color_vi": "màu đen",
+              "color_zh": "白色",
+              "color_vi": "màu trắng",
               "attr_zh": "原材料",
               "attr_vi": "Nguyên vật liệu",
               "color_ver": "",
@@ -4101,6 +4147,29 @@
               "unit": {
                 "zh": "个",
                 "vi": "cái"
+              },
+              "qty": "1",
+              "remark": ""
+            },
+            {
+              "stt": "4",
+              "mat_code": "M6LMLM",
+              "comp_code": "",
+              "name_zh": "M6拉铆螺母",
+              "name_vi": "Đai ốc rút M6",
+              "spec": "M6六角形拉铆螺母",
+              "spec_vi": "Đai ốc rút lục giác M6",
+              "material_zh": "Q195",
+              "material_vi": "Q195",
+              "color_zh": "光亮",
+              "color_vi": "sáng bóng",
+              "attr_zh": "原材料",
+              "attr_vi": "Nguyên vật liệu",
+              "color_ver": "",
+              "color_ver_vi": "",
+              "unit": {
+                "zh": "颗",
+                "vi": "viên"
               },
               "qty": "1",
               "remark": ""
@@ -5738,6 +5807,29 @@
               "unit": {
                 "zh": "个",
                 "vi": "cái"
+              },
+              "qty": "1",
+              "remark": ""
+            },
+            {
+              "stt": "4",
+              "mat_code": "M6LMLM",
+              "comp_code": "",
+              "name_zh": "M6拉铆螺母",
+              "name_vi": "Đai ốc rút M6",
+              "spec": "M6六角形拉铆螺母",
+              "spec_vi": "Đai ốc rút lục giác M6",
+              "material_zh": "Q195",
+              "material_vi": "Q195",
+              "color_zh": "光亮",
+              "color_vi": "sáng bóng",
+              "attr_zh": "原材料",
+              "attr_vi": "Nguyên vật liệu",
+              "color_ver": "",
+              "color_ver_vi": "",
+              "unit": {
+                "zh": "颗",
+                "vi": "viên"
               },
               "qty": "1",
               "remark": ""
