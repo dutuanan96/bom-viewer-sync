@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import test from 'node:test';
+import { materialChildEntries } from '../src/domain/relationships.js';
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const manifest = read('data/manifest.json');
@@ -79,6 +80,30 @@ test('shared frames, hardware quantities, and welded assemblies resolve for ever
     assert.equal(weldedArmBag.spec, '970×120mm');
     assert.match(weldedArmBag.remark, /J\/K.*75mm/);
     assert.equal(rows.some(row => ['PE620X60', 'PE1160X120'].includes(row.mat_code)), false);
+  }
+});
+
+test('J includes the rivet nut and side frames use matching tube-cap colors in both BOM shards', () => {
+  for (const [color, variant] of Object.entries(product.color_info)) {
+    const cap = variant.sku === 'LGS233WH02S' ? 'M6GS1515WH' : 'M6GS1515BH';
+    for (const [symbol, code, quantity] of [
+      ['J', 'M6LMLM', '1'], ['D', cap, '2'], ['E', cap, '2'],
+    ]) {
+      const row = component(variant.materials, symbol);
+      const children = row.materials.filter(item =>
+        symbol === 'J' ? item.mat_code === code : item.mat_code.startsWith('M6GS1515'));
+      assert.deepEqual(children.map(item => [item.mat_code, item.qty]), [[code, quantity]],
+        variant.sku + ' ' + symbol);
+
+      const entries = materialChildEntries(
+        { materialDb: database }, byCode.get(row.mat_code).id, 'LGS233', color,
+      );
+      assert.deepEqual(
+        entries.map(entry => [entry.childMaterialId || entry.materialId, entry.qty]),
+        row.materials.map(item => [byCode.get(item.mat_code).id, item.qty]),
+        variant.sku + ' ' + symbol,
+      );
+    }
   }
 });
 

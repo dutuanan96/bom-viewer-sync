@@ -113644,6 +113644,20 @@
         "remark": ""
       },
       {
+        "id": "bomc_lgs233v5_0_9_3",
+        "parentType": "material",
+        "parentId": "mat_lgs233xhzhlbhv5",
+        "productCode": "LGS233",
+        "color": "复古色",
+        "materialId": "mat_m6lmlm",
+        "childMaterialId": "mat_m6lmlm",
+        "qty": "1",
+        "stt": "4",
+        "comp_code": "",
+        "order": 3,
+        "remark": ""
+      },
+      {
         "id": "bomc_lgs233v5_1_0_0",
         "parentType": "material",
         "parentId": "mat_lgs233wjbwhv5",
@@ -113994,6 +114008,20 @@
         "remark": ""
       },
       {
+        "id": "bomc_lgs233v5_1_9_3",
+        "parentType": "material",
+        "parentId": "mat_lgs233xhzhlwhv5",
+        "productCode": "LGS233",
+        "color": "白色",
+        "materialId": "mat_m6lmlm",
+        "childMaterialId": "mat_m6lmlm",
+        "qty": "1",
+        "stt": "4",
+        "comp_code": "",
+        "order": 3,
+        "remark": ""
+      },
+      {
         "id": "bomc_lgs233v5_1_11_0",
         "parentType": "material",
         "parentId": "mat_lgs133ykwh647v5",
@@ -114027,8 +114055,8 @@
         "parentId": "mat_lgs133ykwh647v5",
         "productCode": "LGS233",
         "color": "白色",
-        "materialId": "mat_m6gs1515bh",
-        "childMaterialId": "mat_m6gs1515bh",
+        "materialId": "mat_m6gs1515wh",
+        "childMaterialId": "mat_m6gs1515wh",
         "qty": "2",
         "stt": "",
         "comp_code": "",
@@ -114069,8 +114097,8 @@
         "parentId": "mat_lgs133zkwh647v5",
         "productCode": "LGS233",
         "color": "白色",
-        "materialId": "mat_m6gs1515bh",
-        "childMaterialId": "mat_m6gs1515bh",
+        "materialId": "mat_m6gs1515wh",
+        "childMaterialId": "mat_m6gs1515wh",
         "qty": "2",
         "stt": "",
         "comp_code": "",
@@ -114386,6 +114414,20 @@
         "remark": ""
       },
       {
+        "id": "bomc_lgs233v5_2_9_3",
+        "parentType": "material",
+        "parentId": "mat_lgs233xhzhlbhv5",
+        "productCode": "LGS233",
+        "color": "黑色",
+        "materialId": "mat_m6lmlm",
+        "childMaterialId": "mat_m6lmlm",
+        "qty": "1",
+        "stt": "4",
+        "comp_code": "",
+        "order": 3,
+        "remark": ""
+      },
+      {
         "id": "bomc_lgs233v5_pack_3_0",
         "parentType": "material",
         "parentId": "mat_lgs133wjbbhv5",
@@ -114691,6 +114733,20 @@
         "stt": "3",
         "comp_code": "",
         "order": 2,
+        "remark": ""
+      },
+      {
+        "id": "bomc_lgs233v5_3_9_3",
+        "parentType": "material",
+        "parentId": "mat_lgs233xhzhlbhv5",
+        "productCode": "LGS233",
+        "color": "山纹黑",
+        "materialId": "mat_m6lmlm",
+        "childMaterialId": "mat_m6lmlm",
+        "qty": "1",
+        "stt": "4",
+        "comp_code": "",
+        "order": 3,
         "remark": ""
       },
       {
