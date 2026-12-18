@@ -47527,8 +47527,8 @@
           "vi": "LGS133-Thanh dưới phải-sau"
         },
         "spec": {
-          "zh": "709x15x15mm",
-          "vi": "709x15x15mm"
+          "zh": "708x15x15mm",
+          "vi": "708x15x15mm"
         },
         "material": {
           "zh": "Q195",
@@ -112346,7 +112346,7 @@
         "order": 10,
         "color_ver": "复古色",
         "color_ver_vi": "màu gỗ cổ",
-        "remark": "取消用于连接S横杆的2个孔。"
+        "remark": "取消S横杆。中框顶部2个Ø7.5通孔用于固定顶板，保留。"
       },
       {
         "id": "bomc_lgs133v5_mat_lgs133ykbh647v5_0",
@@ -112958,7 +112958,7 @@
         "order": 10,
         "color_ver": "黑色",
         "color_ver_vi": "màu đen",
-        "remark": "取消用于连接S横杆的2个孔。"
+        "remark": "取消S横杆。中框顶部2个Ø7.5通孔用于固定顶板，保留。"
       },
       {
         "id": "bom_lgs133v5_1_11",
