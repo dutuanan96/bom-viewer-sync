@@ -9,7 +9,8 @@ const COLOR_VARIANTS = Object.freeze([
     ],
   },
   {
-    spu: 'LGS133', sourceSku: 'LGS133KD02S', sku: 'LGS133B101S', color: { zh: '黑色', vi: 'màu đen' },
+    spu: 'LGS133', sourceSku: 'LGS133KD02S', sku: 'LGS133B101V1S', previousSku: 'LGS133B101S',
+    color: { zh: '黑色', vi: 'màu đen' },
     name: { zh: '3列3层9抽-57inch烟墨黑', vi: 'LGS133-3 cột 3 tầng 9 ngăn kéo -57inch màu đen' },
     replacements: [
       ['BC460327173KD', 'BC460327173BH'], ['BC460327187KD', 'BC460327187BH'], ['LGS133ZFXKD', 'LGS133ZFXBH'],
@@ -34,7 +35,7 @@ const COLOR_VARIANTS = Object.freeze([
       ['LGS032CBSBH', 'LGS032CBSWH'], ['LGS032CBXBH', 'LGS032CBXWH'], ['SLHGZZ001BH', 'SLHGZZ001WH'],
       ['SLHGZY001BH', 'SLHGZY001WH'], ['LGS032ZZKBH', 'LGS032ZZKWH'], ['LGS032YZKBH', 'LGS032YZKWH'],
       ['LGS032XHLBH', 'LGS032XHLWH'], ['LGS032XQHLBH', 'LGS032XQHLWH'], ['LGS032SHLBH', 'LGS032SHLWH'],
-      ['ZJG150641BH', 'ZJG150641WH'], ['LG05254BH', 'LG05254WH'], ['BC350282187BH', 'BC350282187WH'],
+      ['ZJG150641BH', 'ZJG150641WH'], ['LG05252BH', 'LG05252WH'], ['BC350282187BH', 'BC350282187WH'],
       ['BCDB350282003BH', 'BCDB350282003WH'], ['LGS032PKXBH', 'LGS032PKXWH'],
       ['LGS032ZKBH647', 'LGS032ZKWH647'], ['LGS032YKBH647', 'LGS032YKWH647'], ['DD0310', 'DD0310WH'],
     ],
@@ -63,6 +64,11 @@ const COLOR_VARIANTS = Object.freeze([
 
 function findColorBySku(product, sku) {
   return Object.entries(product?.color_info || {}).find(([, info]) => info?.sku === sku)?.[0] || '';
+}
+
+function findVariantColor(product, config) {
+  return findColorBySku(product, config.sku) ||
+    (config.previousSku ? findColorBySku(product, config.previousSku) : '');
 }
 
 function findMaterialByCode(materials, code) {
@@ -103,7 +109,7 @@ function materialCreateOperation(source, code, color) {
 }
 
 function pendingConfigs(payload) {
-  return COLOR_VARIANTS.filter((config) => !findColorBySku(payload?.bom?.[config.spu], config.sku));
+  return COLOR_VARIANTS.filter((config) => !findVariantColor(payload?.bom?.[config.spu], config));
 }
 
 function buildMasterDataOperations(payload, configs) {
@@ -159,7 +165,7 @@ function buildReplacementOperations(payload, configs) {
   const operations = [];
   for (const config of configs) {
     const product = payload?.bom?.[config.spu];
-    const targetColor = findColorBySku(product, config.sku);
+    const targetColor = findVariantColor(product, config);
     if (!targetColor) continue;
     for (const [sourceCode, targetCode] of [...config.replacements, ...(config.repairReplacements || [])]) {
       const source = findMaterialByCode(materials, sourceCode);
@@ -199,7 +205,7 @@ function buildObsoleteMaterialOperations(payload, configs) {
   const operations = [];
   for (const config of configs) {
     const product = payload?.bom?.[config.spu];
-    const targetColor = findColorBySku(product, config.sku);
+    const targetColor = findVariantColor(product, config);
     const repairSources = new Set((config.repairReplacements || []).map(([sourceCode]) => sourceCode));
     for (const code of config.obsoleteMaterialCodes || []) {
       const material = findMaterialByCode(materials, code);
@@ -228,7 +234,7 @@ function buildHardwareChildOperations(payload, configs) {
   for (const config of configs) {
     if (!config.hardwareChildren?.length) continue;
     const product = payload?.bom?.[config.spu];
-    const targetColor = findColorBySku(product, config.sku);
+    const targetColor = findVariantColor(product, config);
     const hardwareCode = config.replacements[0]?.[1];
     const hardwarePack = findMaterialByCode(materials, hardwareCode);
     if (!targetColor || !hardwarePack) continue;
@@ -259,7 +265,7 @@ function buildMisScopedHardwareChildRemovalOperations(payload, configs) {
   for (const config of configs) {
     if (!config.hardwareChildren?.length) continue;
     const product = payload?.bom?.[config.spu];
-    const targetColor = findColorBySku(product, config.sku);
+    const targetColor = findVariantColor(product, config);
     const sourceHardware = findMaterialByCode(materials, config.replacements[0]?.[0]);
     if (!targetColor || !sourceHardware) continue;
     for (const entry of entries.filter((candidate) => candidate.parentType === 'material'
