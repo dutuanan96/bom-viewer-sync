@@ -36,3 +36,24 @@ test('completed four-color ECN does not rerun after its source material was repl
   assert.equal(Object.values(payload.materialDb.materials).some((material) => material.code === 'LG05254BH'), false);
   assert.deepEqual(buildFourColorVariantProposalBatches(payload, 40), []);
 });
+
+test('the previous LGS133 black SKU also counts as an existing variant', () => {
+  const payload = loadCanonicalPayload();
+  const black = Object.values(payload.bom.LGS133.color_info).find(info => info.sku === 'LGS133B101V1S');
+  black.sku = 'LGS133B101S';
+  assert.deepEqual(buildFourColorVariantProposalBatches(payload), []);
+});
+
+test('a pending LGS032 white variant uses the current brace without recreating LGS133', () => {
+  const payload = loadCanonicalPayload();
+  const config = COLOR_VARIANTS.find(item => item.spu === 'LGS032');
+  delete payload.bom.LGS032.color_info[config.color.zh];
+  const materials = payload.materialDb.materials;
+  const whiteBrace = Object.values(materials).find(item => item.code === 'LG05252WH');
+  delete materials[whiteBrace.id];
+  const operations = buildFourColorVariantProposalBatches(payload).flatMap(batch => batch.operations);
+  assert.deepEqual(operations.filter(op => op.operationType === 'create_product_variant')
+    .map(op => op.payload.sku), ['LGS032W101S']);
+  assert.deepEqual(operations.filter(op => op.operationType === 'create_material')
+    .map(op => op.payload.material.code), ['LG05252WH']);
+});

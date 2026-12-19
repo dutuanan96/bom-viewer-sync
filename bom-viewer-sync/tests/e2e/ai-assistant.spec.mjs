@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { validateLogicalShardPath } from '../../src/domain/sharded-files.js';
 
 const VIEWER_URL = `file://${resolve('viewer.html')}`;
 const ADMIN_URL = `file://${resolve('admin.html')}`;
@@ -28,6 +29,22 @@ async function waitForViewerReady(page) {
 async function blockRemotePdmData(page) {
   await page.route('https://api.github.com/**', route => route.abort());
   await page.route('https://raw.githubusercontent.com/**', route => route.abort());
+}
+
+async function openViewerWithLocalShards(page) {
+  await blockRemotePdmData(page);
+  const sha = 'a'.repeat(40);
+  const repository = 'dutuanan96/bom-viewer-sync';
+  const dataPath = `/${repository}/${sha}/bom-viewer-sync/data/`;
+  const headers = { 'Access-Control-Allow-Origin': '*' };
+  await page.route(`https://api.github.com/repos/${repository}/commits/main`, route =>
+    route.fulfill({ json: { sha }, headers }));
+  await page.route(`https://raw.githubusercontent.com${dataPath}**`, route => {
+    const path = new URL(route.request().url()).pathname.slice(dataPath.length);
+    return route.fulfill({ path: resolve('data', validateLogicalShardPath(path)), headers });
+  });
+  await page.goto(VIEWER_URL);
+  await waitForViewerReady(page);
 }
 
 async function serveVerifiedDrawingArchives(page) {
@@ -492,8 +509,7 @@ test.describe('R2.5 AI Assistant UI Flow', () => {
       });
     });
 
-    await page.goto(VIEWER_URL);
-    await waitForViewerReady(page);
+    await openViewerWithLocalShards(page);
     await page.click('#btnSettings');
     await page.fill('.ai-settings input', 'sk-or-mock-1234');
     await page.click('.ai-settings > button.btn-primary');
@@ -542,8 +558,7 @@ test.describe('R2.5 AI Assistant UI Flow', () => {
       await route.fulfill({ status: 503, json: { error: { message: 'Overloaded' } } });
     });
 
-    await page.goto(VIEWER_URL);
-    await waitForViewerReady(page);
+    await openViewerWithLocalShards(page);
     await page.click('#btnSettings');
     await page.fill('.ai-settings input', 'sk-or-mock-1234');
     await page.click('.ai-settings > button.btn-primary');
@@ -686,8 +701,7 @@ test.describe('R2.5 AI Assistant UI Flow', () => {
       });
     });
 
-    await page.goto(VIEWER_URL);
-    await waitForViewerReady(page);
+    await openViewerWithLocalShards(page);
     await page.click('#btnSettings');
     await page.fill('.ai-settings input', 'sk-or-mock-1234');
     await page.click('.ai-settings > button.btn-primary');
